@@ -58,6 +58,13 @@ export default function OpenGraphImage() {
           />
           <div
             style={{
+              // Required, not cosmetic: "{site.location} · Security Engineering"
+              // is two child nodes (an expression plus text), and Satori refuses
+              // to lay out a multi-child element without an explicit display.
+              // Without it the whole ImageResponse throws and Next serves the
+              // og:image as HTTP 200 with content-length: 0 — a status code that
+              // looks healthy, which is why this went unnoticed.
+              display: "flex",
               color: "#AEB6C2",
               fontFamily: "monospace",
               fontSize: 26,
