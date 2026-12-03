@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
+  { href: "/vulnerability-research", label: "Research" },
   { href: "/security-lab", label: "Lab" },
   { href: "/security-posture", label: "Posture" },
   { href: "/about", label: "About" },

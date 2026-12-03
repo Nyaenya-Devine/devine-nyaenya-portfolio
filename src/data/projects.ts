@@ -6,7 +6,8 @@ export type ProjectStatus =
   | "Live demo"
   | "Active project"
   | "Simulation / lab"
-  | "Experimental / WIP";
+  | "Experimental / WIP"
+  | "Upstream contribution";
 
 export type Project = {
   slug: string;
@@ -155,6 +156,33 @@ export const projects: Project[] = [
     liveUrl: "https://nyaenya-devine.github.io/endopima-kenya/",
     caseStudy: false,
     weight: 30,
+  },
+  {
+    slug: "ncompress",
+    name: "ncompress TOCTOU hardening",
+    kicker: "Upstream security patch to the classic Unix compress utility",
+    status: "Upstream contribution",
+    featured: true,
+    summary:
+      "A security-hardening patch to vapier/ncompress closing a time-of-check-to-time-of-use race in the compression path. The only commit that diverges from upstream, and the most publicly verifiable security contribution in this portfolio.",
+    overview:
+      "compress() inspected the input with lstat() and then opened the path again later, so an attacker who could write to the containing directory could substitute a symlink or FIFO between the two calls and make the process read or clobber a different file. The patch passes O_NOFOLLOW so a substituted symlink is not followed, adds O_NONBLOCK so a path raced to a FIFO cannot hang the process, and then fstat()s the descriptor it actually received and confirms it is still a regular file with the same st_dev and st_ino that lstat() reported moments earlier. The device and inode comparison tolerates filesystems that report zero for those fields, so it degrades to the file-type check rather than producing false rejections. Verified locally against a clean checkout: the upstream test suite passes, a 300 KB text round-trip compresses to 8,453 bytes and restores to the original size byte for byte, the new code path is present in the built binary, and -Wall -Wextra produces exactly the same two pre-existing sign-compare warnings as upstream, so the patch introduces none of its own.",
+    tech: [
+      "C89/C99 targeting POSIX and legacy Unix",
+      "open() flags: O_NOFOLLOW, O_NONBLOCK",
+      "lstat()/fstat() descriptor verification",
+      "Upstream autotools + make build and test suite",
+    ],
+    concepts: [
+      "TOCTOU race conditions",
+      "Symlink attack surface",
+      "Descriptor-based verification",
+      "Secure file handling",
+      "Upstream contribution",
+    ],
+    github: "https://github.com/Nyaenya-Devine/ncompress",
+    caseStudy: false,
+    weight: 85,
   },
 ];
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

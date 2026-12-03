@@ -21,6 +21,13 @@ const styles: Record<ProjectStatus, { dot: string; text: string; label: string }
     text: "text-ink-med border-line bg-raised",
     label: "Experimental / WIP",
   },
+  // Cyan rather than the green accent, so an upstream patch to someone else's
+  // codebase is not mistaken for a project owned and hosted here.
+  "Upstream contribution": {
+    dot: "bg-cyan",
+    text: "text-cyan border-cyan/30 bg-cyan/10",
+    label: "Upstream contribution",
+  },
 };
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {

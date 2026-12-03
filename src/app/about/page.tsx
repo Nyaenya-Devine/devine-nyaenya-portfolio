@@ -6,16 +6,17 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Devine Nyaenya is a self-taught, hands-on cybersecurity and security-engineering builder based in Kenya. 75 reset-lab tests and six documented attack simulations. Testing only in owned or explicitly authorized environments, with remediation recorded alongside findings.",
+    "Devine Nyaenya is a self-taught security researcher and security-engineering builder based in Kenya, working authorized bug bounty and coordinated-disclosure programs. 83 reset-lab tests, six documented attack simulations, and an upstream TOCTOU patch to ncompress. Testing only in owned or explicitly authorized environments, with remediation recorded alongside findings.",
   alternates: { canonical: "/about" },
 };
 
 const focus = [
+  "Bug bounty & coordinated disclosure on authorized programs",
   "Application security & secure software development",
   "Access control: authentication, authorization, RBAC, least privilege, four-eyes",
   "Tamper-evident + HMAC tamper-proof logging and audit integrity",
   "Threat modeling and security testing (6/6 attacks detected, 9 precise alerts)",
-  "Security automation with Python (75 tests covering authorization, detection, negative paths and sanitization safety)",
+  "Security automation with Python (83 tests covering authorization, detection, negative paths and sanitization safety)",
   "Linux and network security in authorized labs",
   "AI security — identity and privilege abuse in autonomous agents (OWASP ASI03)",
 ];
@@ -39,7 +40,7 @@ export default function AboutPage() {
               Open to roles — Nairobi / Remote
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-surface/[0.04] px-4 py-2 font-mono text-[11px] text-ink-med">
-              75 reset-lab tests · 6/6 attack cases detected
+              83 reset-lab tests · 6/6 attack cases detected
             </span>
           </div>
         </div>
@@ -56,6 +57,17 @@ export default function AboutPage() {
                 My path has been deliberately hands-on. Through Cisco's cybersecurity curriculum and a long string of practical projects, I've focused on the problems that make systems safe in practice: how you authenticate and authorize actors, how you enforce least privilege and separation of duties, and how you keep an audit trail that cannot be silently rewritten.
               </p>
               <p>
+                That defensive work led to the offensive side. I now test authorized bug bounty and
+                coordinated-disclosure programs, looking hardest at the authorization and
+                workflow flaws I used to have to design around. Active submissions stay
+                confidential until the vendor discloses, so{" "}
+                <Link href="/vulnerability-research" className="font-medium text-accent hover:text-accent-soft transition-colors underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                  the research page
+                </Link>{" "}
+                lists what is publicly verifiable today — including an upstream TOCTOU patch to
+                ncompress — and says plainly where there is nothing published yet.
+              </p>
+              <p>
                 My strongest project,{" "}
                 <Link href="/projects/chokepoint" className="font-medium text-accent hover:text-accent-soft transition-colors underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
                   Chokepoint
@@ -64,7 +76,7 @@ export default function AboutPage() {
                 <Link href="/projects/android-reset-lab" className="font-medium text-violet-soft hover:text-violet transition-colors underline decoration-violet/30 underline-offset-4 hover:decoration-violet">
                   security simulation lab
                 </Link>{" "}
-                where I first proved these controls by attacking my own design. 75 tests cover authorization, negative paths, detection and workflow safety; six attack scenarios are detected.
+                where I first proved these controls by attacking my own design. 83 tests cover authorization, negative paths, detection and workflow safety; six attack scenarios are detected.
               </p>
               <p>
                 I care especially about the frontier of{" "}
@@ -84,7 +96,7 @@ export default function AboutPage() {
             {/* Metrics */}
             <div className="mt-12 grid grid-cols-3 gap-6 rounded-[16px] border border-white/[0.06] bg-surface/50 p-6 backdrop-blur">
               <div>
-                <div className="font-display text-[28px] text-accent">75</div>
+                <div className="font-display text-[28px] text-accent">83</div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-high mt-1">tests</div>
                 <div className="font-mono text-[10px] text-ink-low">json + sqlite</div>
               </div>

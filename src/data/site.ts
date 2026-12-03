@@ -6,12 +6,13 @@ export const site = {
   name: "Devine Nyaenya",
   firstName: "Devine",
   lastName: "Nyaenya",
-  role: "Cybersecurity • Application Security • Authorized Security Testing",
+  role: "Security Researcher • Bug Bounty • Application Security",
   location: "Nairobi, Kenya",
-  tagline: "Testing security assumptions in authorized labs, then fixing what fails.",
+  tagline:
+    "Hunting vulnerabilities in authorized programs, then building the controls that would have stopped them.",
   methodology: ["Scope", "Map", "Test", "Verify", "Report"] as const,
   summary:
-    "Cybersecurity practitioner focused on application security and authorized security testing. I build small systems, examine their attack surface, test access-control and workflow assumptions, and document both findings and remediation. My work includes web security, Linux and network labs, attack simulation, least-privilege design and tamper-evident audit evidence.",
+    "Security researcher working authorized bug bounty and coordinated-disclosure programs, alongside application-security engineering. I test access-control and workflow assumptions on in-scope targets, report through the vendor's process, and separately build systems that demonstrate the controls — least privilege, four-eyes approval, tamper-evident audit evidence. Active submissions are under embargo, so findings appear here only once the vendor has disclosed them.",
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
