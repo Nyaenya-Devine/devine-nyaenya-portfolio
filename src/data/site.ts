@@ -12,7 +12,7 @@ export const site = {
     "Hunting vulnerabilities in authorized programs, then building the controls that would have stopped them.",
   methodology: ["Scope", "Map", "Test", "Verify", "Report"] as const,
   summary:
-    "Security researcher working authorized bug bounty and coordinated-disclosure programs, alongside application-security engineering. I test access-control and workflow assumptions on in-scope targets, report through the vendor's process, and separately build systems that demonstrate the controls — least privilege, four-eyes approval, tamper-evident audit evidence. Active submissions are under embargo, so findings appear here only once the vendor has disclosed them.",
+    "Security researcher working authorized bug bounty and coordinated-disclosure programs — YesWeHack hunter SnakeBOT — alongside application-security engineering. I test access-control and workflow assumptions on in-scope targets, report through the platform's process, and separately build systems that demonstrate the controls: least privilege, four-eyes approval, tamper-evident audit evidence. Program names stay confidential unless the vendor discloses.",
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
@@ -69,6 +69,13 @@ export const socialLinks: SocialLink[] = [
       ? site.linkedin.replace(/^https?:\/\/(www\.)?/, "")
       : "Add your LinkedIn URL in .env.local",
     configured: Boolean(site.linkedin),
+    external: true,
+  },
+  {
+    label: "YesWeHack",
+    href: "https://yeswehack.com/hunters/SnakeBOT",
+    handle: "@SnakeBOT",
+    configured: true,
     external: true,
   },
   {

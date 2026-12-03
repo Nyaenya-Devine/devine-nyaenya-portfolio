@@ -81,17 +81,58 @@ export const evidence: Evidence[] = [
 ];
 
 /**
- * Stays empty until a vendor discloses. When it does not, the UI shows an
- * explicit embargo note instead of implying activity that cannot be checked.
+ * Platform profile. The live page is the source of truth for the numbers, so
+ * they are stamped with the date they were read and always linked. Do not bump
+ * them without re-reading the profile.
+ */
+export const platformProfile = {
+  platform: "YesWeHack",
+  handle: "SnakeBOT",
+  href: "https://yeswehack.com/hunters/SnakeBOT",
+  kycVerified: true,
+  joined: "2026",
+  /** Figures as displayed on the public profile on 2026-10-18. */
+  asOf: "2026-10-18",
+  reports: 1,
+  points: 102,
+  rank: 7289,
+};
+
+/**
+ * Findings listed on the public YesWeHack track record. Program names are not
+ * published on the profile, so they are not named here either — naming an
+ * affected vendor that the program has not disclosed would breach the very
+ * policy the rest of this page commits to.
  */
 export type PublicCredit = {
   title: string;
   vendor: string;
   reference: string;
   href: string;
+  /** YesWeHack's own status for the report, quoted verbatim. */
+  status: string;
+  date: string;
 };
 
-export const publicCredit: PublicCredit[] = [];
+export const publicCredit: PublicCredit[] = [
+  {
+    title: "Insecure Direct Object Reference (IDOR)",
+    vendor: "YesWeHack program — not publicly named",
+    reference: "CWE-639. Reported 6 Nov 2026; YesWeHack lists this report as Closed.",
+    href: "https://yeswehack.com/hunters/SnakeBOT",
+    status: "Closed",
+    date: "6 Nov 2026",
+  },
+  {
+    title: "Insecure Direct Object Reference (IDOR)",
+    vendor: "YesWeHack program — not publicly named",
+    reference:
+      "CWE-639. Reported 27 Oct 2026 and still shown as New, i.e. in triage. Listed because the platform shows it, not as an accepted finding.",
+    href: "https://yeswehack.com/hunters/SnakeBOT",
+    status: "New (in triage)",
+    date: "27 Oct 2026",
+  },
+];
 
 export const disclosureStatement =
   "Findings are reported through each vendor's own process and stay confidential until the vendor chooses to disclose. Nothing on this page describes an undisclosed vulnerability, an affected product, or a program's scope.";
