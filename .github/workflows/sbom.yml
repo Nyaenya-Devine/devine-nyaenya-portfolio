@@ -23,16 +23,26 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install CycloneDX
-        run: npm install -g @cyclonedx/cyclonedx-npm
-
+      # Pin the generator and install the XML serializer alongside it.
+      #
+      # @cyclonedx/cyclonedx-npm 7 made XML output opt-in: the libxmljs2-based
+      # stringifier that used to ship with it was removed, so `--output-format
+      # xml` now fails with "No XmlStringifier available. Please install one of
+      # the optional dependencies: xmlbuilder2" unless xmlbuilder2 is resolvable.
+      #
+      # These used to be unversioned global installs, which silently picked up
+      # 7.x and broke the XML half of this job. Installing into the project
+      # instead means the SBOM generator's own dependency graph is the same one
+      # committed in package-lock.json, so the job is reproducible.
       - name: Install project dependencies
-        run: npm ci --ignore-scripts
+        run: |
+          npm ci --ignore-scripts
+          npm install --no-save --ignore-scripts @cyclonedx/cyclonedx-npm@^7.0.1 xmlbuilder2@^4.1.0
 
       - name: Generate SBOM — JSON + XML
         run: |
-          cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.json --output-format json --spec-version 1.6
-          cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.xml --output-format xml --spec-version 1.6
+          npx --no-install @cyclonedx/cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.json --output-format json --spec-version 1.6
+          npx --no-install @cyclonedx/cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.xml --output-format xml --spec-version 1.6
           ls -lh sbom.*
           cat sbom.json | head -n 100
 
