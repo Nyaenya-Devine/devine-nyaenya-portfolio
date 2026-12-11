@@ -1,6 +1,19 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind CSS v4.
+ *
+ * The three `@tailwind` directives are gone in v4; one import supplies the
+ * layers they used to provide.
+ *
+ * The design tokens stay in tailwind.config.ts and are loaded explicitly with
+ * @config. v4 prefers CSS-first `@theme`, but this palette, the keyframes and
+ * the font stacks are all expressed in the JS config and referenced from every
+ * component. Porting them to @theme is a much larger change than a dependency
+ * bump should carry, so the existing config remains the single source of truth.
+ *
+ * @config must sit directly after the import — utilities defined in the config
+ * are not visible to hand-written CSS that appears before it.
+ */
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 :root {
   --font-sans: "Geist Sans", "Inter", system-ui, sans-serif;
