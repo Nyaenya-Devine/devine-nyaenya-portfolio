@@ -60,12 +60,16 @@ jobs:
         with:
           fetch-depth: 0
       - name: TruffleHog Secret Scan
-        uses: trufflesecurity/trufflehog@main
+        # Pinned to a release tag. This was @main — a floating branch on the
+        # tool doing the secret scanning, which means the code that decides
+        # whether a leaked credential blocks the build could change under us
+        # without review.
+        uses: trufflesecurity/trufflehog@v3.100.1
         with:
           path: ./
           base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-          extra_args: --debug --only-verified
+          extra_args: --only-verified
       - name: Grep for PAT patterns — fail on leak
         run: |
           echo "Checking for ghp_, github_pat_, vcp_ leaks..."
