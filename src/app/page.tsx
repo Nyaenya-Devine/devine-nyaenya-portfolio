@@ -23,8 +23,8 @@ export default function HomePage() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
-                eyebrow="Selected work"
-                title="Built to be examined"
+                eyebrow="A closer look"
+                title="Selected work"
                 description="Selected projects in security engineering, operational training and hands-on research. Explore the context, implementation and source."
               />
               <Link href="/projects" className="text-sm font-semibold text-accent hover:text-accent-soft">
