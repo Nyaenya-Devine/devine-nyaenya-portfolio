@@ -64,7 +64,7 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -94,7 +94,7 @@ export function Header() {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/[0.06] text-ink-high backdrop-blur md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/[0.06] text-ink-high backdrop-blur lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -112,7 +112,7 @@ export function Header() {
       {open && (
         <nav
           id="mobile-nav"
-          className="border-t border-line bg-base/95 backdrop-blur-2xl md:hidden"
+          className="border-t border-line bg-base/95 backdrop-blur-2xl lg:hidden"
           aria-label="Mobile"
         >
           <div className="container-page flex flex-col gap-1 py-6">

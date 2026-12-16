@@ -10,7 +10,7 @@ const focus = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden" aria-labelledby="hero-title">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-emerald-400/[0.08] blur-[110px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-emerald-400/[0.10] blur-[110px]" />
       <div className="container-page relative grid gap-12 pb-16 pt-16 sm:pb-24 sm:pt-24 lg:grid-cols-[1.15fr_.85fr] lg:items-end lg:gap-16 lg:pt-28">
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-emerald-300/20 bg-emerald-300/[0.05] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-200">
@@ -29,7 +29,7 @@ export function Hero() {
             <Link href="/contact" className="btn-ghost">Get in touch <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <div className="relative rounded-[1.5rem] border border-white/10 bg-[#0b1510]/90 p-5 shadow-[0_24px_80px_-30px_rgba(0,0,0,.8)] sm:p-7">
+        <div className="relative rounded-[1.5rem] border border-emerald-100/10 bg-[#0d1c14]/95 p-5 shadow-[0_24px_80px_-30px_rgba(0,0,0,.8)] sm:p-7">
           <div className="flex items-center justify-between border-b border-white/10 pb-5">
             <span className="font-mono text-[10px] uppercase tracking-[.2em] text-emerald-200/80">Field notes / 001</span>
             <span className="font-mono text-[10px] uppercase tracking-[.15em] text-ink-med">Research → build</span>
