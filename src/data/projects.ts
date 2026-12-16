@@ -37,9 +37,9 @@ export const projects: Project[] = [
     overview:
       "OrbitDesk simulates the daily workflow of a Modern Workplace support team. You triage tickets, investigate sign-in logs with Conditional Access analysis, verify device compliance, handle Exchange quarantine, manage voice calls, and collaborate via team messaging. Features include realistic client profiles with distinct policies and SLAs, secure remote desktop with encrypted sessions and audit logging, voice communication with call controls, and structured performance assessment with CSAT, QA, and communication quality feedback. Built as PWA with offline support and Electron desktop with security hardening, packagable for Play Store via TWA and Microsoft Store via MSIX. All data simulated locally — no real credentials or external API calls.",
     tech: [
-      "Next.js 16 + React 19 + TypeScript + Tailwind CSS + Framer Motion",
+      "Next.js, React, TypeScript and Tailwind CSS",
       "PWA with offline support and installable experience",
-      "Electron 32 with security hardening and auto-update",
+      "Electron desktop with security hardening and auto-update",
       "Web Speech API for voice interaction and Web Audio for telephony",
       "Local storage with progress persistence — no backend required",
       "Security headers, CSP, and supply chain controls",
