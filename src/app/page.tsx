@@ -24,11 +24,11 @@ export default function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
                 eyebrow="Selected work"
-                title="My projects — click to open"
-                description="Real security controls, built and tested. Tap any window to go straight into that project's case study."
+                title="Built to be examined"
+                description="Selected projects in security engineering, operational training and hands-on research. Explore the context, implementation and source."
               />
-              <Link href="/projects" className="hidden text-sm font-semibold text-accent hover:text-accent-soft sm:inline-block">
-                All projects →
+              <Link href="/projects" className="text-sm font-semibold text-accent hover:text-accent-soft">
+                View all projects →
               </Link>
             </div>
           </Reveal>
@@ -100,7 +100,7 @@ export default function HomePage() {
                 title="Security lab"
                 description="Practical exercises in authorized, isolated environments — recon, exploitation, privilege escalation, and the fix for each."
               />
-              <Link href="/security-lab" className="hidden text-sm font-semibold text-accent hover:text-accent-soft sm:inline-block">
+              <Link href="/security-lab" className="text-sm font-semibold text-accent hover:text-accent-soft">
                 Open the lab →
               </Link>
             </div>

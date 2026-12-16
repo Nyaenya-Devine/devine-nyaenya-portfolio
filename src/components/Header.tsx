@@ -138,7 +138,7 @@ export function Header() {
               className="mt-4 flex items-center justify-center gap-2 rounded-full bg-surface px-5 py-4 text-[15px] font-medium text-ink-high"
             >
               <span className="h-2 w-2 rounded-full bg-ok animate-pulse-dot" />
-              GitHub — 52 tests, 6/6 detection
+              View GitHub profile
             </a>
           </div>
         </nav>

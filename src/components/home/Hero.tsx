@@ -1,86 +1,49 @@
 import Link from "next/link";
-import { ExternalLink } from "@/components/ExternalLink";
-import { site, socialLinks } from "@/data/site";
+import { site } from "@/data/site";
+
+const focus = [
+  { n: "01", title: "Application security", detail: "Web, API & authorization testing" },
+  { n: "02", title: "Security engineering", detail: "Access controls & audit evidence" },
+  { n: "03", title: "Practical research", detail: "Reproducible evidence & remediation" },
+];
 
 export function Hero() {
-  const linkedin = socialLinks.find((s) => s.label === "LinkedIn");
-  const linkedInHref = linkedin?.configured ? linkedin.href : null;
-
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[-20%] left-[10%] w-[600px] h-[500px] rounded-full blur-[100px] opacity-[0.12] bg-gradient-to-br from-[#34D96B] via-emerald-500 to-teal-500" />
-        <div className="absolute bottom-[-10%] right-[5%] w-[500px] h-[500px] rounded-full blur-[100px] opacity-[0.08] bg-gradient-to-br from-violet-600 via-indigo-500 to-cyan-500" />
-        <div className="absolute top-[30%] right-[20%] w-[300px] h-[300px] rounded-full blur-[80px] opacity-[0.05] bg-amber-500" />
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(52,217,107,0.5) 28px, rgba(52,217,107,0.5) 29px, transparent 29px, transparent 56px, rgba(16,185,129,0.4) 56px, rgba(16,185,129,0.4) 57px)`
-        }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:64px_64px] opacity-30" />
-      </div>
-
-      <div className="container-page pt-14 pb-10 sm:pt-20 sm:pb-14 relative z-10">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#34D96B]/20 bg-[#0D1410]/80 backdrop-blur-xl px-4 py-1.5 shadow-lg shadow-[#34D96B]/5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D96B] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D96B] shadow-[0_0_10px_rgba(52,217,107,0.6)]" />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A9BBAE]">
-              {site.location} · Security engineering · 5 Projects
-            </span>
-          </div>
-
-          <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink-high sm:text-7xl">
-            {site.firstName}{" "}
-            <span className="text-gradient relative">
-              {site.lastName}
-              <span className="absolute -top-2 -right-4 h-2 w-2 rounded-full bg-[#34D96B] animate-pulse shadow-[0_0_10px_rgba(52,217,107,0.8)]" />
-            </span>
+    <section className="relative overflow-hidden" aria-labelledby="hero-title">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-emerald-400/[0.08] blur-[110px]" />
+      <div className="container-page relative grid gap-12 pb-16 pt-16 sm:pb-24 sm:pt-24 lg:grid-cols-[1.15fr_.85fr] lg:items-end lg:gap-16 lg:pt-28">
+        <div>
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-emerald-300/20 bg-emerald-300/[0.05] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-200">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+            {site.location} · Security research & engineering
+          </p>
+          <h1 id="hero-title" className="mt-8 max-w-3xl font-display text-[clamp(2.9rem,6vw,5.25rem)] leading-[.96] tracking-[-.045em] text-ink-high">
+            Building trust<br /><span className="text-gradient">into systems.</span>
           </h1>
-
-          <p className="mt-3 text-xl font-semibold text-[#34D96B] sm:text-2xl flex items-center gap-2">
-            {site.role}
+          <p className="mt-7 text-xl font-semibold text-ink-high sm:text-2xl">I’m {site.name}.</p>
+          <p className="mt-3 max-w-xl text-base leading-7 text-ink-med sm:text-lg sm:leading-8">
+            I explore how applications fail, then build and document the controls that help make them safer. Focused on authorization, practical testing and security engineering.
           </p>
-
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-med text-pretty">
-            I test web applications and security workflows in systems I own,
-            then document the request, evidence, impact and repair. My current
-            focus is authorization: where identity, role and object boundaries
-            fail under a hostile request.
-          </p>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {[
-              "Authorization testing",
-              "Web and API security",
-              "Attack simulation",
-              "Evidence and reporting",
-              "Python and TypeScript",
-            ].map(chip => (
-              <span key={chip} className="text-[10px] px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-ink-low font-mono">{chip}</span>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="#projects" className="btn-primary">Explore selected work <span aria-hidden="true">↘</span></Link>
+            <Link href="/contact" className="btn-ghost">Get in touch <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+        <div className="relative rounded-[1.5rem] border border-white/10 bg-[#0b1510]/90 p-5 shadow-[0_24px_80px_-30px_rgba(0,0,0,.8)] sm:p-7">
+          <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <span className="font-mono text-[10px] uppercase tracking-[.2em] text-emerald-200/80">Field notes / 001</span>
+            <span className="font-mono text-[10px] uppercase tracking-[.15em] text-ink-med">Research → build</span>
+          </div>
+          <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-ink-high sm:text-3xl">Security work should be clear enough to examine, test and improve.</p>
+          <div className="mt-7 divide-y divide-white/10">
+            {focus.map((item) => (
+              <div key={item.n} className="grid grid-cols-[2rem_1fr] gap-3 py-4">
+                <span className="pt-1 font-mono text-[10px] text-emerald-300">{item.n}</span>
+                <div><p className="text-sm font-semibold text-ink-high">{item.title}</p><p className="mt-1 text-sm text-ink-med">{item.detail}</p></div>
+              </div>
             ))}
           </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="#projects" className="btn-primary">
-              View projects
-              <span aria-hidden="true">↓</span>
-            </Link>
-            <ExternalLink href={site.github} className="btn-ghost">
-              GitHub
-            </ExternalLink>
-            {linkedInHref && (
-              <ExternalLink href={linkedInHref} className="btn-ghost">
-                LinkedIn
-              </ExternalLink>
-            )}
-          </div>
-
-          <div className="mt-6 p-3 rounded-[12px] bg-[#0D1410]/60 backdrop-blur border border-white/[0.04]">
-            <p className="text-[11px] font-mono text-ink-low leading-[1.5]">
-              Chokepoint and Android Reset Lab are my main security-testing projects. OrbitDesk and the Android fleet console supply identity and endpoint scenarios; EndoPima remains a separate health-information prototype.
-            </p>
-          </div>
+          <Link href="/about" className="mt-3 inline-flex text-sm font-semibold text-emerald-300 hover:text-white">More about my approach <span aria-hidden="true" className="ml-2">↗</span></Link>
         </div>
       </div>
     </section>
