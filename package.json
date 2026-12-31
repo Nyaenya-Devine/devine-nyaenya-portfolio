@@ -52,6 +52,6 @@
     "node": ">=18.18.0"
   },
   "overrides": {
-    "minimatch": "11.0.11"
+    "minimatch": "11.0.25"
   }
 }
